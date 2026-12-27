@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SmartClass AI | Monitoring Dashboard</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0b1120;
+            color: #f1f5f9;
+        }
+
+        header {
+            padding: 22px 5%;
+            background: #111827;
+            border-bottom: 1px solid #253247;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 26px;
+            color: #a5b4fc;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .status {
+            background: #334155;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 1450px;
+            margin: auto;
+            padding: 30px 5%;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card, .panel {
+            background: #111827;
+            border: 1px solid #253247;
+            border-radius: 15px;
+            padding: 22px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            font-size: 36px;
+        }
+
+        .purple { color: #a5b4fc; }
+        .green { color: #4ade80; }
+        .orange { color: #fbbf24; }
+        .blue { color: #38bdf8; }
+
+        .monitoring {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 22px;
+        }
+
+        .panel h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .camera {
+            width: 100%;
+            display: block;
+            border-radius: 10px;
+            background: black;
+            min-height: 180px;
+        }
+
+        .metric {
+            text-align: center;
+            margin: 22px 0;
+        }
+
+        .metric h2 {
+            font-size: 48px;
+            color: #4ade80;
+        }
+
+        .metric p {
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        .progress {
+            width: 100%;
+            height: 12px;
+            border-radius: 10px;
+            background: #263449;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #4ade80;
+            transition: width 0.4s;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #253247;
+            font-size: 14px;
+        }
+
+        .note {
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 18px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media(max-width: 900px) {
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .monitoring {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div>
+        <h1>SmartClass AI</h1>
+
+        <p class="subtitle">
+            AI Integrated Smart Classroom Monitoring System
+        </p>
+    </div>
+
+    <div class="status" id="status">
+        Starting...
+    </div>
+
+</header>
+
+<main class="container">
+
+    <h2 class="section-title">Live Classroom Overview</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <p>Visible Faces</p>
+            <h2 class="purple" id="faces">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Forward Facing</p>
+            <h2 class="green" id="forward">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Side Facing</p>
+            <h2 class="orange" id="sideways">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Processing Speed</p>
+            <h2 class="blue" id="fps">0</h2>
+        </div>
+
+    </div>
+
+    <div class="monitoring">
+
+        <div class="panel">
+
+            <h3>Live Classroom Camera</h3>
+
+            <img class="camera"
+                 src="/video_feed"
+                 alt="Live AI processed camera feed">
+
+            <p class="note">
+                Real-time face detection, facial landmarks
+                and orientation estimation.
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3>Classroom Analytics</h3>
+
+            <div class="metric">
+
+                <h2 id="percentage">N/A</h2>
+
+                <p>Forward-facing percentage</p>
+
+            </div>
+
+            <div class="progress">
+                <div class="progress-fill"
+                     id="progress"></div>
+            </div>
+
+            <div class="detail">
+                <span>Unknown Orientation</span>
+                <strong id="unknown">0</strong>
+            </div>
+
+            <div class="detail">
+                <span>Detection Model</span>
+                <strong>YuNet CNN</strong>
+            </div>
+
+            <div class="detail">
+                <span>Orientation Method</span>
+                <strong>Landmark Geometry</strong>
+            </div>
+
+            <div class="detail">
+                <span>Backend</span>
+                <strong>Python Flask</strong>
+            </div>
+
+            <p class="note">
+                Face orientation is an experimental visual
+                indicator, not a measure of actual attention
+                or learning performance.
+            </p>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    Final Year B.Tech CSE Project | SmartClass AI
+</footer>
+
+<script>
+
+    // Fetch real-time statistics from Flask
+
+    async function updateDashboard() {
+
+        const status = document.getElementById("status");
+
+        try {
+
+            const response = await fetch("/api/live", {
+                cache: "no-store"
+            });
+
+            if (!response.ok) {
+                throw new Error("API unavailable");
+            }
+
+            const data = await response.json();
+
+            document.getElementById("faces")
+                .textContent = data.faces;
+
+            document.getElementById("forward")
+                .textContent = data.forward;
+
+            document.getElementById("sideways")
+                .textContent = data.sideways;
+
+            document.getElementById("unknown")
+                .textContent = data.unknown;
+
+            document.getElementById("fps")
+                .textContent = data.fps + " FPS";
+
+            document.getElementById("percentage")
+                .textContent = data.percentage === null
+                ? "N/A"
+                : data.percentage + "%";
+
+            document.getElementById("progress")
+                .style.width = (data.percentage ?? 0) + "%";
+
+            status.textContent = data.status;
+
+            status.style.background =
+                data.status === "Online"
+                ? "#14532d"
+                : "#7f1d1d";
+
+        } catch (error) {
+
+            status.textContent = "Disconnected";
+            status.style.background = "#7f1d1d";
+
+            for (const id of [
+                "faces", "forward", "sideways",
+                "unknown", "fps", "percentage"
+            ]) {
+                document.getElementById(id)
+                    .textContent = "N/A";
+            }
+
+            document.getElementById("progress")
+                .style.width = "0%";
+
+            console.error(error);
+
+        } finally {
+
+            setTimeout(updateDashboard, 1000);
+
+        }
+
+    }
+
+    updateDashboard();
+
+</script>
+
+</body>
+</html>
